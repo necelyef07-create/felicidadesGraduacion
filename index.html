@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10182d">
+  <title>Para Breiner Andrés — ¡Lo lograste!</title>
+  <style>
+    :root {
+      --navy: #10182d;
+      --navy2: #172541;
+      --gold: #e4c47d;
+      --gold-light: #f7e8bd;
+      --cream: #fff8e9;
+      --ink: #59432f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(73, 91, 135, .45), transparent 48%),
+        linear-gradient(160deg, #0b1224, var(--navy) 55%, #17233c);
+    }
+    .stars, .floaties {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .stars { z-index: 0; }
+    .star {
+      position: absolute; color: #f8e6b5; opacity: .7;
+      animation: twinkle 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .25; transform: scale(.75); } to { opacity: .95; transform: scale(1.15); } }
+    .floaties { z-index: 1; }
+    .cap {
+      position: absolute; bottom: -70px; font-size: clamp(24px, 4vw, 42px);
+      animation: rise linear forwards; opacity: .85; cursor: pointer;
+      pointer-events: auto; filter: drop-shadow(0 5px 8px #0005);
+      user-select: none;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) rotate(-12deg); opacity: 0; }
+      12% { opacity: .9; }
+      85% { opacity: .8; }
+      100% { transform: translateY(-115vh) rotate(24deg); opacity: 0; }
+    }
+    .cap.pop { animation: pop .45s ease forwards; }
+    @keyframes pop { 50% { transform: scale(1.8) rotate(20deg); } 100% { transform: scale(0); opacity: 0; } }
+    main {
+      position: relative; z-index: 2; min-height: 100vh;
+      display: grid; place-items: center; padding: 48px 18px;
+    }
+    .hero {
+      width: min(720px, 100%); text-align: center;
+      padding: clamp(26px, 6vw, 54px) clamp(20px, 5vw, 48px);
+      border: 1px solid rgba(228,196,125,.42);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 25px 80px #0006, inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter: blur(7px);
+    }
+    .eyebrow {
+      color: var(--gold); letter-spacing: .22em; font: 600 11px/1.5 Arial, sans-serif;
+      text-transform: uppercase;
+    }
+    .diploma {
+      width: min(260px, 70%); height: 150px; margin: 22px auto 18px;
+      display: grid; place-items: center; position: relative;
+      border: 1px solid rgba(228,196,125,.55); border-radius: 50%;
+      background: radial-gradient(circle, rgba(228,196,125,.16), transparent 68%);
+    }
+    .diploma span { font-size: 88px; filter: drop-shadow(0 10px 12px #0006); animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-9px) rotate(-4deg); } }
+    h1 { margin: 8px 0; color: var(--gold-light); font-size: clamp(38px, 8vw, 66px); font-weight: 500; }
+    h2 { margin: 0; color: var(--gold); font-size: clamp(20px, 4vw, 28px); font-weight: 400; }
+    .intro { max-width: 490px; margin: 22px auto 28px; color: #e1e4ed; font: 15px/1.8 Arial, sans-serif; }
+    .open-btn, .again-btn {
+      border: 0; border-radius: 999px; padding: 15px 26px; cursor: pointer;
+      color: #182039; background: linear-gradient(135deg, #f3dfa9, #cda85d);
+      box-shadow: 0 8px 24px #0005; font: 700 14px Arial, sans-serif;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .open-btn:hover, .again-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #0007; }
+    .hint { margin-top: 15px; color: #c9cddd; font: 12px Arial, sans-serif; }
+    .signature { margin-top: 34px; color: var(--gold-light); font-size: 14px; letter-spacing: .04em; }
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 10;
+      padding: 20px; overflow-y: auto; place-items: center;
+      background: rgba(5, 9, 20, .82); backdrop-filter: blur(8px);
+    }
+    .modal.show { display: grid; animation: fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .letter {
+      width: min(680px, 100%); max-height: 90vh; overflow-y: auto;
+      position: relative; padding: clamp(25px, 6vw, 48px);
+      color: var(--ink); background: var(--cream);
+      border: 1px solid #d9c39c; border-radius: 9px;
+      box-shadow: 0 25px 80px #0009;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(160,125,83,.07) 32px);
+      animation: letterIn .55s cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes letterIn { from { transform: translateY(35px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+    .letter:before { content: "✦"; position: absolute; top: 16px; right: 20px; color: #b48b50; font-size: 22px; }
+    .letter h3 { margin: 0 0 25px; text-align: center; color: #805a39; font-size: clamp(25px, 5vw, 34px); font-style: italic; font-weight: 500; }
+    .letter p { margin: 0 0 17px; font-size: 16px; line-height: 1.85; }
+    .letter .closing { margin-top: 25px; text-align: center; color: #805a39; font-size: 22px; font-style: italic; }
+    .letter .sign { text-align: right; margin-top: 24px; color: #805a39; font-style: italic; }
+    .letter-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .close-btn {
+      border: 1px solid #bca47d; background: transparent; color: #654c31;
+      border-radius: 999px; padding: 12px 20px; cursor: pointer; font: 600 13px Arial, sans-serif;
+    }
+    .final-screen { display: none; text-align: center; padding: 35px 5px 5px; }
+    .final-screen.show { display: block; animation: fadeIn .5s ease; }
+    .final-screen .big-heart { font-size: 38px; }
+    .final-screen h3 { color: #805a39; font-size: 26px; font-weight: 500; }
+    .final-screen p { line-height: 1.8; }
+    .confetti {
+      position: fixed; z-index: 20; top: -20px; width: 9px; height: 13px;
+      pointer-events: none; animation: confettiFall 3.2s linear forwards;
+    }
+    @keyframes confettiFall { to { transform: translateY(110vh) rotate(760deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="floaties" id="floaties" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Un día para recordar · 2026</div>
+      <div class="diploma"><span aria-hidden="true">🎓</span></div>
+      <h1>Breiner Andrés</h1>
+      <h2>¡Lo lograste, campeón!</h2>
+      <p class="intro">
+        Hoy termina una etapa muy importante, pero también comienza una historia
+        llena de nuevas oportunidades. Este pequeño regalo es para celebrar todo
+        lo que has conseguido.
+      </p>
+      <button class="open-btn" id="openLetter">♡ Una sorpresa para ti ♡</button>
+      <div class="hint">✨</div>
+      <div class="signature">Hecho con mucho amor · Necely ♡</div>
+    </section>
+  </main>
+
+  <div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <article class="letter">
+      <div id="letterContent">
+        <h3 id="letterTitle">Para mi campeón...</h3>
+        <p>Buenas tardes mi campeón...</p>
+        <p>Lo lograste me alegra mucho que lo realizaste conseguiste llegar al final, quiero que sigas a delante esforzandote y siendo el mejor en las letras ya que la matematicas no te gusta.</p>
+        <p>Se que pasaste por muchas cosas en el estudio y me hubiera gustado ayudarte en las cosas q no entiendas ya que para eso estoy... Se que este dia no me comporte como una novia adecuada compartiendo la felicidad que trasmite tu familia por las felicidades que te graduaste, pero te amo mucho se tambine que no te lo dije hoy pero te amo... Solo tenia miedo a que no quieras seguir mas adelante o conformate con solo tener el titulo y por eso estaba tan fria y distante ya que no queria q dependas de mi... No quiero yo solo cargar con todo y eso... Perdon si no te dije que estabas guapo o lindo en aquellas fotos que me mostraste, perdon por ser tan fria y distante aveces y perdon por muchas cosas mas (creo q en vez de ser una carta de felicidades digo otras cosas xd... ).</p>
+        <p>Pero la cosa es q te amo y me alegro mucho que conseguiste esta meta aunq se q es obligatoria tu nunca q te rindes y das hasta donde tu quieres, pero me gustaria que des mas de lo que te piden.</p>
+        <p class="closing">te amo mucho Breiner y felicidades ♡</p>
+        <p class="sign">con mucho amor de tu novia Necely.</p>
+        <div class="letter-actions">
+          <button class="open-btn" id="showFinal">Una cosita más… ✨</button>
+          <button class="close-btn" id="closeLetter">Cerrar carta</button>
+        </div>
+      </div>
+      <div class="final-screen" id="finalScreen">
+        <div class="big-heart">💛🎓💛</div>
+        <h3>Este es solo el comienzo</h3>
+        <p>de todo lo bonito que puedes conseguir.<br>Nunca dejes de soñar, mi campeón.</p>
+        <p><strong>Estoy orgullosa de ti. ♡</strong></p>
+        <button class="again-btn" id="readAgain">Volver a leer mi carta ♡</button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const floaties = document.getElementById('floaties');
+    const modal = document.getElementById('letterModal');
+    const letterContent = document.getElementById('letterContent');
+    const finalScreen = document.getElementById('finalScreen');
+
+    // Estrellitas de fondo
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 55; i++) {
+      const star = document.createElement('span');
+      star.className = 'star';
+      star.textContent = Math.random() > .5 ? '✦' : '·';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.fontSize = (8 + Math.random() * 13) + 'px';
+      star.style.animationDelay = (Math.random() * 3) + 's';
+      stars.appendChild(star);
+    }
+
+    // Gorritos que suben continuamente; al tocarlos, hacen un pequeño pop.
+    function makeCap() {
+      const cap = document.createElement('span');
+      cap.className = 'cap';
+      cap.textContent = '🎓';
+      cap.style.left = (3 + Math.random() * 94) + 'vw';
+      const duration = 7 + Math.random() * 7;
+      cap.style.animationDuration = duration + 's';
+      cap.style.fontSize = (23 + Math.random() * 19) + 'px';
+      cap.addEventListener('click', () => {
+        cap.classList.add('pop');
+        setTimeout(() => cap.remove(), 450);
+      });
+      floaties.appendChild(cap);
+      setTimeout(() => cap.remove(), duration * 1000);
+    }
+    for (let i = 0; i < 9; i++) setTimeout(makeCap, i * 650);
+    setInterval(makeCap, 850);
+
+    function confettiBurst(amount = 90) {
+      for (let i = 0; i < amount; i++) {
+        const bit = document.createElement('i');
+        bit.className = 'confetti';
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.background = ['#e4c47d', '#f7e8bd', '#9eb6df', '#d98d9b', '#ffffff'][Math.floor(Math.random() * 5)];
+        bit.style.animationDuration = (2.1 + Math.random() * 2) + 's';
+        bit.style.animationDelay = (Math.random() * .7) + 's';
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 5000);
+      }
+    }
+
+    document.getElementById('openLetter').addEventListener('click', () => {
+      modal.classList.add('show');
+      letterContent.style.display = 'block';
+      finalScreen.classList.remove('show');
+      confettiBurst(75);
+      document.body.style.overflow = 'hidden';
+    });
+    document.getElementById('closeLetter').addEventListener('click', () => {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    });
+    document.getElementById('showFinal').addEventListener('click', () => {
+      letterContent.style.display = 'none';
+      finalScreen.classList.add('show');
+      confettiBurst(45);
+    });
+    document.getElementById('readAgain').addEventListener('click', () => {
+      finalScreen.classList.remove('show');
+      letterContent.style.display = 'block';
+    });
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    });
+    // Primera pequeña lluvia de confeti al entrar.
+    window.addEventListener('load', () => setTimeout(() => confettiBurst(45), 500));
+  </script>
+</body>
+</html>
